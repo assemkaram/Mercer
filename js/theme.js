@@ -1,26 +1,44 @@
-/* Shared, persistent light/dark theme control for all Mercer pages. */
+/* Shared, persistent light/dark theme control on every Mercer page. */
 (function () {
   'use strict';
+
+  var STORAGE_KEY = 'mercer-theme';
+
+  function savedTheme() {
+    try {
+      return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+    } catch (error) {
+      return 'light';
+    }
+  }
 
   function applyTheme(theme) {
     var selected = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', selected);
-    try { localStorage.setItem('mercer-theme', selected); } catch (e) {}
-    var toggle = document.querySelector('[data-theme-toggle]');
-    if (toggle) {
-      var dark = selected === 'dark';
-      toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-      toggle.setAttribute('aria-pressed', String(dark));
-      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-      toggle.querySelector('.material-symbols-outlined').textContent = dark ? 'light_mode' : 'dark_mode';
-      toggle.querySelector('.theme-toggle-label').textContent = dark ? 'Light' : 'Dark';
+    try {
+      localStorage.setItem(STORAGE_KEY, selected);
+    } catch (error) {
+      // Theme still works for the current page when storage is unavailable.
     }
+
+    var toggle = document.querySelector('[data-theme-toggle]');
+    if (!toggle) return;
+
+    var isDark = selected === 'dark';
+    var icon = toggle.querySelector('.material-symbols-outlined');
+    var label = toggle.querySelector('.theme-toggle-label');
+    toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    toggle.setAttribute('aria-pressed', String(isDark));
+    toggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    if (label) label.textContent = isDark ? 'Light' : 'Dark';
   }
 
   function addToggle() {
-    if (document.querySelector('[data-theme-toggle]')) return;
-    var header = document.querySelector('header');
-    if (!header) return;
+    if (document.querySelector('[data-theme-toggle]')) {
+      applyTheme(savedTheme());
+      return;
+    }
 
     var button = document.createElement('button');
     button.type = 'button';
@@ -28,16 +46,18 @@
     button.setAttribute('data-theme-toggle', '');
     button.setAttribute('aria-label', 'Switch to dark mode');
     button.setAttribute('aria-pressed', 'false');
-    button.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">dark_mode</span><span class="theme-toggle-label">Dark</span>';
+    button.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">dark_mode</span><span class="theme-toggle-label">Dark mode</span>';
     button.addEventListener('click', function () {
       applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
-    var target = header.querySelector('nav');
-    if (!target) target = header.querySelector(':scope > div') || header;
-    target.appendChild(button);
-    applyTheme(document.documentElement.getAttribute('data-theme'));
+    // Keep the control visible even on pages with unusual or nested headers.
+    document.body.appendChild(button);
+    applyTheme(savedTheme());
   }
+
+  // Apply the saved palette as early as possible to avoid a light-theme flash.
+  document.documentElement.setAttribute('data-theme', savedTheme());
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', addToggle, { once: true });
