@@ -147,12 +147,30 @@ globalThis.tailwind.config = {
   },
 };
 
-/* Apply the shared visual layer to every page that loads this config. */
+/* Apply shared visual layers and initialize the saved theme on every page. */
 (function () {
-  if (typeof document === 'undefined' || document.querySelector('link[data-mercer-theme]')) return;
-  var link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = new URL('../css/button-ux.css', document.currentScript.src).href;
-  link.setAttribute('data-mercer-theme', '');
-  document.head.appendChild(link);
+  if (typeof document === 'undefined') return;
+  if (!document.querySelector('link[data-mercer-theme]')) {
+    var buttonStyles = document.createElement('link');
+    buttonStyles.rel = 'stylesheet';
+    buttonStyles.href = new URL('../css/button-ux.css', document.currentScript.src).href;
+    buttonStyles.setAttribute('data-mercer-theme', '');
+    document.head.appendChild(buttonStyles);
+  }
+  var theme = 'light';
+  try { theme = localStorage.getItem('mercer-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+  document.documentElement.setAttribute('data-theme', theme);
+  if (!document.querySelector('link[data-mercer-dark-mode]')) {
+    var darkStyles = document.createElement('link');
+    darkStyles.rel = 'stylesheet';
+    darkStyles.href = new URL('../css/dark-mode.css', document.currentScript.src).href;
+    darkStyles.setAttribute('data-mercer-dark-mode', '');
+    document.head.appendChild(darkStyles);
+  }
+  if (!document.querySelector('script[data-mercer-theme-script]')) {
+    var themeScript = document.createElement('script');
+    themeScript.src = new URL('theme.js', document.currentScript.src).href;
+    themeScript.setAttribute('data-mercer-theme-script', '');
+    document.head.appendChild(themeScript);
+  }
 })();
