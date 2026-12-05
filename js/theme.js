@@ -46,13 +46,23 @@
     button.setAttribute('data-theme-toggle', '');
     button.setAttribute('aria-label', 'Switch to dark mode');
     button.setAttribute('aria-pressed', 'false');
-    button.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">dark_mode</span><span class="theme-toggle-label">Dark mode</span>';
+    button.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">dark_mode</span><span class="theme-toggle-label">Dark</span>';
     button.addEventListener('click', function () {
       applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
-    // Keep the control visible even on pages with unusual or nested headers.
-    document.body.appendChild(button);
+    // Keep the theme control in the header navigation when the page has one.
+    var target = document.querySelector('header nav[aria-label="Primary utility navigation"]');
+    if (target) {
+      target.insertBefore(button, target.firstChild);
+    } else {
+      // Focused-flow and auth pages have no utility nav, so use their header row.
+      var header = document.querySelector('header');
+      var headerRow = header && (header.querySelector(':scope > div.flex') || header);
+      if (headerRow) headerRow.appendChild(button);
+      else document.body.appendChild(button);
+    }
+
     applyTheme(savedTheme());
   }
 
