@@ -176,5 +176,5 @@ README.md               This file
 | Faris Ragai |
 | Seif Waleed |
  
-Built as a front-end project by the Mercer team.
+
  
