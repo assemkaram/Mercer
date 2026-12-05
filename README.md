@@ -172,7 +172,6 @@ README.md               This file
 | Name |
 |---|
 | Assem Karam |
-| Kamel |
 | Amr Ayman |
 | Faris Ragai |
 | Seif Waleed |
