@@ -146,3 +146,13 @@ globalThis.tailwind.config = {
     },
   },
 };
+
+/* Apply the shared visual layer to every page that loads this config. */
+(function () {
+  if (typeof document === 'undefined' || document.querySelector('link[data-mercer-theme]')) return;
+  var link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = new URL('../css/button-ux.css', document.currentScript.src).href;
+  link.setAttribute('data-mercer-theme', '');
+  document.head.appendChild(link);
+})();
