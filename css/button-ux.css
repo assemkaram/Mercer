@@ -1,25 +1,32 @@
-/* Mercer button UI/UX refresh — load after css/styles.css */
+/* Mercer button UI/UX refresh — shared across every page via tailwind-config.js */
 :root {
-  --button-primary: #0056b3;
-  --button-primary-hover: #004494;
-  --button-success: #16794b;
-  --button-danger: #b42318;
-  --button-focus: #f0a202;
+  --button-primary: #00355f;
+  --button-primary-hover: #0f4c81;
+  --button-primary-active: #002746;
+  --button-secondary-hover: #f3f3f8;
+  --button-success: #166534;
+  --button-danger: #ba1a1a;
+  --button-focus: #a0c9ff;
+  --button-ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Make primary actions unmistakable, with readable contrast and a comfortable hit area. */
+/* Give interactive buttons a consistent, polished transition throughout the store. */
 [data-component-type="button"],
 button[data-add-id],
 .ui-btn,
-.ui-add {
+.ui-add,
+.auth-social,
+#clear-cart-btn {
   min-height: 44px;
-  border: 2px solid transparent;
   border-radius: 10px;
   font-weight: 700;
   letter-spacing: 0.01em;
   cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease,
-    box-shadow 160ms ease, transform 160ms ease, color 160ms ease;
+  transition: background-color 220ms var(--button-ease),
+    border-color 220ms var(--button-ease),
+    box-shadow 220ms var(--button-ease),
+    color 220ms var(--button-ease),
+    transform 220ms var(--button-ease);
 }
 
 [data-component-type="button"][data-component-variant="primary"],
@@ -34,8 +41,16 @@ button[data-add-id],
 .ui-btn-primary:hover:not(:disabled),
 .ui-add:hover:not(:disabled) {
   background-color: var(--button-primary-hover) !important;
-  box-shadow: 0 6px 14px rgb(0 53 95 / 28%);
-  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -8px rgb(0 53 95 / 42%);
+  transform: translateY(-2px);
+}
+
+[data-component-type="button"][data-component-variant="primary"]:active:not(:disabled),
+.ui-btn-primary:active:not(:disabled),
+.ui-add:active:not(:disabled) {
+  background-color: var(--button-primary-active) !important;
+  box-shadow: 0 2px 5px rgb(0 53 95 / 20%);
+  transform: translateY(0) scale(0.98);
 }
 
 [data-component-type="button"][data-component-variant="secondary"],
@@ -47,27 +62,27 @@ button[data-add-id],
 
 [data-component-type="button"][data-component-variant="secondary"]:hover:not(:disabled),
 .ui-btn-secondary:hover:not(:disabled) {
-  background-color: #eaf3ff !important;
+  background-color: var(--button-secondary-hover) !important;
   border-color: var(--button-primary-hover) !important;
   color: var(--button-primary-hover) !important;
+  box-shadow: 0 6px 14px rgb(0 53 95 / 12%);
+  transform: translateY(-1px);
 }
 
-/* Distinguish destructive actions from regular navigation/actions. */
+/* Destructive actions use the site's established error red rather than the brand blue. */
 #clear-cart-btn {
-  min-height: 44px;
   padding: 0.55rem 0.9rem;
-  border: 1px solid #b42318;
-  border-radius: 9px;
+  border: 1px solid var(--button-danger);
   background: #fff;
-  color: #b42318;
-  font-weight: 700;
-  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  color: var(--button-danger);
 }
 #clear-cart-btn:hover {
-  background: #b42318;
+  background: var(--button-danger);
   color: #fff;
-  box-shadow: 0 4px 10px rgb(180 35 24 / 20%);
+  box-shadow: 0 4px 10px rgb(186 26 26 / 20%);
+  transform: translateY(-1px);
 }
+#clear-cart-btn:active { transform: scale(0.98); }
 
 button[data-add-id].is-added,
 .ui-add.is-added {
@@ -79,6 +94,7 @@ button[data-add-id].is-added,
 button[data-add-id]:focus-visible,
 .ui-btn:focus-visible,
 .ui-add:focus-visible,
+.auth-social:focus-visible,
 #clear-cart-btn:focus-visible {
   outline: 3px solid var(--button-focus);
   outline-offset: 3px;
@@ -88,17 +104,18 @@ button[data-add-id]:focus-visible,
 button[data-add-id]:disabled,
 .ui-btn:disabled,
 .ui-add:disabled {
-  background: #e2e8f0 !important;
-  border-color: #cbd5e1 !important;
+  background: #e2e2e7 !important;
+  border-color: #c2c7d1 !important;
   box-shadow: none;
-  color: #475569 !important;
+  color: #42474f !important;
   cursor: not-allowed;
   opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-component-type="button"], button[data-add-id], .ui-btn, .ui-add,
-  #clear-cart-btn {
+  .auth-social, #clear-cart-btn {
     transition: none;
   }
 }
