@@ -1,0 +1,197 @@
+/* Mercer polish layer on top of the Stitch design (colour/type tokens live in js/tailwind-config.js) */
+
+:root {
+  --m-ease: cubic-bezier(0.2, 0, 0, 1);
+  --m-brand: #00355f;
+  --m-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 53, 95, 0.35);
+}
+
+body {
+  background-image:
+    radial-gradient(1100px 520px at 0% -10%, rgba(15, 76, 129, 0.10), transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, rgba(160, 201, 255, 0.20), transparent 55%);
+  background-attachment: fixed;
+}
+::selection { background: #a0c9ff; color: #00325a; }
+:focus-visible { outline: 2px solid var(--m-brand); outline-offset: 2px; border-radius: 6px; }
+
+/* Frosted header and mobile nav */
+.ui-glass {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+}
+
+/* Hero */
+.ui-hero { box-shadow: var(--m-shadow-soft); }
+.ui-hero img { transition: transform 1.2s var(--m-ease); }
+.ui-hero:hover img { transform: scale(1.02); }
+
+/* Trust strip */
+.ui-trust > div { transition: background-color 0.2s; }
+.ui-trust > div:hover { background-color: #f3f3f8; }
+.ui-trust > div + div { border-top: 1px solid #c2c7d1; }
+@media (min-width: 640px) {
+  .ui-trust > div + div { border-top: 0; border-left: 1px solid #c2c7d1; }
+}
+
+/* Category tiles */
+.ui-tile { transition: transform 0.2s var(--m-ease), box-shadow 0.2s var(--m-ease), border-color 0.2s; }
+.ui-tile:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(0, 53, 95, 0.4); }
+.ui-tile:active { transform: scale(0.98); }
+
+/* Product cards */
+.ui-card { transition: transform 0.3s var(--m-ease), box-shadow 0.3s var(--m-ease), border-color 0.3s; }
+.ui-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -20px rgba(0, 53, 95, 0.4); border-color: #727780 !important; }
+.ui-card img { transition: transform 0.6s var(--m-ease); }
+.ui-card:hover img { transform: scale(1.05); }
+
+/* Image loading skeleton: the shimmer shows behind the image until it has loaded */
+.ui-img-el {
+  background: linear-gradient(90deg, #ededf3 25%, #f9f9fe 37%, #ededf3 63%);
+  background-size: 400% 100%;
+  animation: ui-shimmer 1.4s ease infinite, ui-fade 0.45s var(--m-ease) both;
+}
+.ui-img-el.is-error { visibility: hidden; }
+@keyframes ui-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+@keyframes ui-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Buttons: press feedback and hover lift */
+[data-component-type="button"], button[data-add-id] {
+  transition: transform 0.15s var(--m-ease), background-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+[data-component-type="button"]:not(:disabled):hover,
+button[data-add-id]:hover { box-shadow: 0 8px 18px -10px rgba(0, 53, 95, 0.55); }
+[data-component-type="button"]:not(:disabled):active,
+button[data-add-id]:active { transform: scale(0.97); }
+button[data-add-id].is-added { background-color: #166534 !important; color: #ffffff !important; }
+button:disabled { cursor: not-allowed; }
+
+/* Auth and confirmation panels */
+.ui-panel { box-shadow: var(--m-shadow-soft); }
+
+/* Checkout / cart progress */
+.ui-steps { list-style: none; margin: 0; padding: 0; }
+.ui-step-dot {
+  width: 28px; height: 28px; border-radius: 9999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #e2e2e7; color: #42474f;
+  font: 600 13px/1 "Radio Canada Big", sans-serif;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.ui-step-dot.is-done { background: #166534; color: #ffffff; }
+.ui-step-dot.is-current { background: #00355f; color: #ffffff; box-shadow: 0 0 0 4px rgba(0, 53, 95, 0.15); }
+.ui-step-line { flex: 1; height: 2px; min-width: 24px; border-radius: 2px; background: #e2e2e7; }
+.ui-step-line.is-done { background: #166534; }
+
+/* Toasts */
+.ui-toast { box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.35); }
+.ui-toast:not(.hidden) { animation: ui-toast-in 0.3s var(--m-ease) both; }
+@keyframes ui-toast-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* Confirmation check mark */
+.ui-pop { animation: ui-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes ui-pop { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #ffffff !important; }
+  [data-stitch-vh] { min-height: 0 !important; padding: 0 !important; }
+  header, footer, nav, [data-print-hide], #toast, #cart-toast, #receipt-toast { display: none !important; }
+  main { max-width: 100% !important; margin: 0 !important; }
+  article, section { box-shadow: none !important; border-color: #cccccc !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+}
+
+/* ===== Catalogue, cards, and responsive polish ===== */
+#highlights, #catalog, #categories-section { scroll-margin-top: 96px; }
+
+.ui-card img, .ui-zoom { transition: transform 0.6s var(--m-ease); }
+.ui-card:hover .ui-zoom { transform: scale(1.06); }
+.ui-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -22px rgba(0, 53, 95, 0.42); border-color: #727780 !important; }
+.ui-card { transition: transform 0.35s var(--m-ease), box-shadow 0.35s var(--m-ease), border-color 0.35s; }
+@media (hover: none) { .ui-card:hover { transform: none; box-shadow: none; } }
+
+.ui-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+
+.ui-badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 9999px; font: 600 12px/18px "Radio Canada Big", sans-serif; box-shadow: 0 2px 8px -3px rgba(0, 0, 0, 0.3); }
+.ui-badge-sale { background: #532800; color: #ffffff; }
+.ui-badge-tag { background: #ffffff; color: #00355f; }
+
+.ui-wish {
+  background: rgba(255, 255, 255, 0.94); color: #42474f;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s var(--m-ease), color 0.2s, background-color 0.2s;
+}
+.ui-wish:hover { transform: scale(1.1); color: #ba1a1a; }
+.ui-wish:active { transform: scale(0.92); }
+.ui-wish.is-on { color: #ba1a1a; }
+.ui-wish.is-on .material-symbols-outlined { animation: ui-heart 0.45s ease; }
+@keyframes ui-heart { 0% { transform: scale(0.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+.ui-add { transition: transform 0.15s var(--m-ease), background-color 0.2s, box-shadow 0.2s; }
+.ui-add:hover { background-color: #0f4c81; box-shadow: 0 10px 20px -12px rgba(0, 53, 95, 0.7); }
+.ui-add:active { transform: scale(0.97); }
+.ui-add.is-added { background-color: #166534 !important; }
+
+.ui-btn { transition: transform 0.15s var(--m-ease), background-color 0.2s, box-shadow 0.2s, color 0.2s, border-color 0.2s; }
+.ui-btn:hover { box-shadow: 0 10px 20px -12px rgba(0, 53, 95, 0.5); }
+.ui-btn:active { transform: scale(0.97); }
+.ui-btn-primary:hover { background-color: #0f4c81; }
+
+.ui-tile-icon { transition: transform 0.3s var(--m-ease), background-color 0.3s; }
+.ui-tile:hover .ui-tile-icon { transform: scale(1.1) rotate(-4deg); background-color: #d2e4ff; }
+
+.ui-hero-img { transition: transform 1.4s var(--m-ease); }
+.ui-hero:hover .ui-hero-img { transform: scale(1.03); }
+.ui-glass-card { background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.25); }
+
+.ui-select { transition: border-color 0.2s, box-shadow 0.2s; }
+.ui-select:focus-within { border-color: #00355f; box-shadow: 0 0 0 3px rgba(0, 53, 95, 0.15); }
+
+.ui-line { transition: box-shadow 0.25s var(--m-ease), border-color 0.25s, transform 0.25s var(--m-ease); }
+.ui-line:hover { box-shadow: 0 14px 30px -18px rgba(0, 53, 95, 0.4); border-color: #727780 !important; }
+
+label[id^="pm-"] { transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s; }
+label[id^="pm-"]:hover { border-color: #727780; box-shadow: 0 8px 18px -14px rgba(0, 53, 95, 0.5); }
+
+.ui-bar { transition: width 0.6s var(--m-ease); }
+
+/* Responsive tightening */
+@media (max-width: 639px) {
+  .ui-hero h1 { font-size: 30px; line-height: 36px; }
+  .ui-badge { font-size: 11px; line-height: 16px; padding: 1px 8px; }
+}
+@media (max-width: 767px) {
+  body { background-attachment: scroll; }
+}
+
+/* ===== Auth pages (login / register) ===== */
+.auth-aside { background: linear-gradient(160deg, #00355f 0%, #0f4c81 55%, #2d6197 100%); }
+.auth-aside-overlay { background: linear-gradient(180deg, rgba(0, 53, 95, 0.35) 0%, rgba(0, 30, 55, 0.92) 100%); }
+.auth-feature {
+  display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background-color 0.25s, transform 0.3s var(--m-ease);
+}
+.auth-feature:hover { background: rgba(255, 255, 255, 0.14); transform: translateX(4px); }
+.auth-input:hover { border-color: #727780; }
+.auth-social { transition: transform 0.2s var(--m-ease), box-shadow 0.2s, background-color 0.2s; }
+.auth-social:hover { transform: translateY(-2px); box-shadow: 0 10px 18px -12px rgba(0, 53, 95, 0.55); }
+.auth-social:active { transform: scale(0.97); }
+.auth-section + .auth-section { border-top: 1px solid #e2e2e7; padding-top: 1.5rem; }
+
+/* ===== Electronics (DummyJSON) ===== */
+.ui-chip { background: #ffffff; border-color: #c2c7d1; color: #42474f; transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s var(--m-ease); }
+.ui-chip:hover { border-color: #727780; color: #191c1f; transform: translateY(-1px); }
+.ui-chip:active { transform: scale(0.96); }
+.ui-chip.is-active { background: #00355f; border-color: #00355f; color: #ffffff; box-shadow: 0 8px 16px -10px rgba(0, 53, 95, 0.6); }

@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing &amp; Checkout — Mercer</title>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Focused Checkout Header (Task Flow) -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant ui-glass">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="cart.html" class="inline-flex items-center gap-2 font-label text-label-lg text-light-primary hover:underline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to Cart</span>
+        </a>
+
+        <a href="home.html" class="inline-flex items-center gap-2">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg>
+          </span>
+          <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Mercer</span>
+        </a>
+
+        <div class="inline-flex items-center gap-1.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">lock</span>
+          <span class="hidden sm:inline font-label text-label-md" data-design-text-token="label-md">Secure Checkout</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <ol class="ui-steps flex items-center gap-3 mb-6" aria-label="Checkout progress">
+      <li class="flex items-center gap-2 font-label text-label-md text-light-on-surface"><span class="ui-step-dot is-done"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></span><span>Cart</span></li>
+      <li class="ui-step-line is-done" aria-hidden="true"></li>
+      <li class="flex items-center gap-2 font-label text-label-md text-light-primary" aria-current="step"><span class="ui-step-dot is-current">2</span><span>Checkout</span></li>
+      <li class="ui-step-line" aria-hidden="true"></li>
+      <li class="flex items-center gap-2 font-label text-label-md text-light-on-surface-variant"><span class="ui-step-dot">3</span><span>Confirmation</span></li>
+      </ol>
+      <div class="mb-6">
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Billing &amp; Checkout</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Complete your shipping, billing, and payment details to place your order.</p>
+      </div>
+
+      <form id="checkout-form" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Forms -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          <!-- Validation Alert -->
+          <div id="checkout-alert" role="alert" class="hidden rounded bg-light-error-container text-light-on-error-container px-4 py-3 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <span id="checkout-alert-text" class="font-body text-body-md" data-design-text-token="body-md">Please complete all required customer and billing fields before placing your order.</span>
+          </div>
+
+          <!-- 1. Customer Information -->
+          <section class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">1. Customer Information</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="sm:col-span-2 flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Customer Name</span>
+                <input id="cust-name" type="text" required class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span id="err-cust-name" class="hidden font-body text-label-md text-light-error">Customer name is required.</span>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email Address</span>
+                <input id="cust-email" type="email" inputmode="email" required class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span id="err-cust-email" class="hidden font-body text-label-md text-light-error">Valid email is required.</span>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Phone Number</span>
+                <input id="cust-phone" type="tel" inputmode="numeric" required class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span id="err-cust-phone" class="hidden font-body text-label-md text-light-error">Phone number is required.</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- 2. Billing Information -->
+          <section class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">2. Billing Information</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="sm:col-span-2 flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Billing Address</span>
+                <input id="bill-address" type="text" placeholder="Street address and suite" required class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span id="err-bill-address" class="hidden font-body text-label-md text-light-error">Billing address is required.</span>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">City</span>
+                <input id="bill-city" type="text" placeholder="City" required class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span id="err-bill-city" class="hidden font-body text-label-md text-light-error">City is required.</span>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Postal Code</span>
+                <input id="bill-postal" type="text" inputmode="numeric" placeholder="ZIP / postal code" required class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <span id="err-bill-postal" class="hidden font-body text-label-md text-light-error">Postal code is required.</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- 3. Payment Method -->
+          <section class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">3. Payment Method</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label id="pm-card-label" class="rounded-md border-2 border-light-primary bg-light-surface-container-lowest p-4 flex items-center gap-3 cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Credit / Debit Card" checked class="w-4 h-4 text-light-primary focus:ring-light-primary">
+                <span class="material-symbols-outlined text-light-primary text-headline-sm" aria-hidden="true">credit_card</span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Credit / Debit Card</span>
+                  <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Visa, Mastercard, Amex</span>
+                </div>
+              </label>
+
+              <label id="pm-cod-label" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex items-center gap-3 cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery" class="w-4 h-4 text-light-primary focus:ring-light-primary">
+                <span class="material-symbols-outlined text-light-on-surface-variant text-headline-sm" aria-hidden="true">payments</span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cash on Delivery</span>
+                  <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Pay when your order arrives</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Card Details Sub-form -->
+            <div id="card-details" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-light-outline-variant">
+              <label class="sm:col-span-2 flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Card Number</span>
+                <input id="card-number" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Expiration Date</span>
+                <input id="card-exp" type="text" placeholder="MM/YY" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Security Code (CVC)</span>
+                <input id="card-cvc" type="text" inputmode="numeric" placeholder="CVC" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Order Summary -->
+        <aside class="lg:col-span-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-5 lg:sticky lg:top-24">
+          <header class="border-b border-light-outline-variant pb-4">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Order Summary</h2>
+          </header>
+
+          <!-- Line Items -->
+          <ul id="checkout-items" class="flex flex-col gap-3 max-h-72 overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </ul>
+
+          <!-- Price Breakdown -->
+          <dl class="border-t border-light-outline-variant pt-4 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</dt>
+              <dd id="co-subtotal" class="font-body text-body-md text-light-on-surface tabular-nums">$0.00</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Discounts</dt>
+              <dd id="co-discount" class="font-body text-body-md text-success tabular-nums">-$0.00</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Shipping Fees</dt>
+              <dd id="co-shipping" class="font-body text-body-md text-light-on-surface tabular-nums">Free</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Estimated Tax (8%)</dt>
+              <dd id="co-tax" class="font-body text-body-md text-light-on-surface tabular-nums">$0.00</dd>
+            </div>
+            <div class="border-t border-light-outline-variant pt-3 flex items-center justify-between">
+              <dt class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Final Total</dt>
+              <dd id="co-total" class="font-title text-title-lg text-light-on-surface tabular-nums">$0.00</dd>
+            </div>
+          </dl>
+
+          <button id="place-order-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span id="place-order-text" data-design-text-token="label-lg">Place Order</span>
+            <span id="place-order-spinner" class="hidden material-symbols-outlined text-title-md animate-spin" aria-hidden="true">progress_activity</span>
+          </button>
+        </aside>
+      </form>
+    </main>
+  </div>
+
+    <script src="js/catalog-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/checkout.js"></script>
+</body></html>

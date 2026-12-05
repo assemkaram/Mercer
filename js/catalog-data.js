@@ -1,0 +1,50 @@
+/*
+ * Extra catalogue items (42) that sit alongside the 8 original Stitch products.
+ * Tuple format: [id, name, category, price, originalPrice|null, rating, reviews, badge|null]
+ * Discount % is calculated automatically from price vs originalPrice.
+ * Images are generated artwork; replace artFor() in store.js with real photos when available.
+ */
+window.MERCER_CATALOG = [
+  ['mrc-301', 'Studio Monitor Speakers (Pair)', 'Audio', 399, null, 4.8, 212, 'Pro', 'studio,speakers'],
+  ['mrc-302', 'Open-Ear Sport Headphones', 'Audio', 129, 149, 4.6, 341, null, 'sport,headphones'],
+  ['mrc-303', 'Portable Mini Speaker', 'Audio', 59, 79, 4.5, 812, null, 'bluetooth,speaker'],
+  ['mrc-304', 'Belt-Drive Turntable', 'Audio', 329, null, 4.7, 156, null, 'turntable,vinyl'],
+  ['mrc-305', 'Hi-Res DAC Amplifier', 'Audio', 219, null, 4.8, 98, 'New', 'amplifier,audio'],
+  ['mrc-306', 'Noise-Isolating In-Ear Monitors', 'Audio', 169, 199, 4.7, 264, null, 'earphones,music'],
+  ['mrc-307', 'Compact Bluetooth Soundbar', 'Audio', 249, 299, 4.4, 187, null, 'soundbar,tv'],
+  ['mrc-308', 'Podcast USB Microphone', 'Audio', 109, null, 4.6, 423, null, 'microphone,podcast'],
+  ['mrc-309', 'Bone-Conduction Running Buds', 'Audio', 99, 120, 4.3, 150, null, 'running,earphones'],
+  ['mrc-310', 'Headphone Stand, Walnut', 'Audio', 39, null, 4.9, 520, null, 'headphones,stand'],
+  ['mrc-311', 'Wireless Charging Speaker Dock', 'Audio', 139, null, 4.5, 233, null, 'speaker,wireless'],
+  ['mrc-312', 'Ergonomic Mesh Chair', 'Workspace', 449, 499, 4.7, 301, null, 'office,chair'],
+  ['mrc-313', 'Electric Standing Desk Frame', 'Workspace', 529, null, 4.8, 612, 'Best seller', 'standing,desk'],
+  ['mrc-314', 'Dual Monitor Arm', 'Workspace', 149, 179, 4.6, 288, null, 'monitor,desk'],
+  ['mrc-315', 'Wireless Ergonomic Mouse', 'Workspace', 79, null, 4.7, 740, null, 'computer,mouse'],
+  ['mrc-316', 'Extended Desk Mat XL', 'Workspace', 49, null, 4.9, 905, 'New', 'desk,mat'],
+  ['mrc-317', 'Cable Management Tray', 'Workspace', 35, null, 4.5, 198, null, 'cable,desk'],
+  ['mrc-318', 'USB-C Hub 10-in-1', 'Workspace', 89, 109, 4.6, 477, null, 'usb,hub'],
+  ['mrc-319', 'Walnut Desk Organizer', 'Workspace', 64, null, 4.8, 133, null, 'desk,organizer'],
+  ['mrc-320', '4K Pro Webcam', 'Workspace', 159, null, 4.5, 362, null, 'webcam,laptop'],
+  ['mrc-321', 'Aluminum Laptop Stand', 'Workspace', 59, 69, 4.8, 589, null, 'laptop,stand'],
+  ['mrc-322', 'Smart Desk Pad with Lighting', 'Workspace', 89, 99, 4.4, 214, null, 'desk,lamp'],
+  ['mrc-323', 'Ceramic Pen Holder Set', 'Workspace', 28, null, 4.4, 77, null, 'pen,holder'],
+  ['mrc-324', 'Slim Fitness Tracker', 'Wearables', 99, 129, 4.4, 655, null, 'fitness,tracker'],
+  ['mrc-325', 'Hybrid Leather Smartwatch', 'Wearables', 219, null, 4.6, 271, null, 'smartwatch,leather'],
+  ['mrc-326', 'GPS Running Watch', 'Wearables', 289, 329, 4.7, 184, null, 'running,watch'],
+  ['mrc-327', 'Titanium Smart Ring', 'Wearables', 299, null, 4.5, 92, 'New', 'ring,jewelry'],
+  ['mrc-328', 'Sleep Tracking Band', 'Wearables', 79, null, 4.3, 311, null, 'sleep,wristband'],
+  ['mrc-329', 'Minimal Steel Analog Watch', 'Wearables', 189, 225, 4.8, 240, null, 'wristwatch,steel'],
+  ['mrc-330', 'Watch Charging Dock', 'Wearables', 39, null, 4.6, 402, null, 'smartwatch,charger'],
+  ['mrc-331', 'Replacement Strap Set', 'Wearables', 42, null, 4.7, 518, null, 'watch,strap'],
+  ['mrc-332', 'Smart Glasses Frames', 'Wearables', 249, 279, 4.2, 64, null, 'smart,glasses'],
+  ['mrc-333', 'Heart Rate Chest Strap', 'Wearables', 69, null, 4.5, 147, null, 'fitness,strap'],
+  ['mrc-334', 'Slim Leather Wallet', 'Carry', 58, null, 4.8, 690, null, 'leather,wallet'],
+  ['mrc-335', 'Canvas Daypack 20L', 'Carry', 110, 140, 4.7, 333, null, 'backpack,canvas'],
+  ['mrc-336', 'Laptop Sleeve 14in', 'Carry', 45, null, 4.6, 508, null, 'laptop,sleeve'],
+  ['mrc-337', 'Travel Toiletry Pouch', 'Carry', 32, null, 4.5, 221, null, 'toiletry,bag'],
+  ['mrc-338', 'Carry-On Tech Organizer', 'Carry', 74, 89, 4.6, 176, 'New', 'travel,bag'],
+  ['mrc-339', 'Insulated Water Bottle', 'Carry', 36, null, 4.9, 1040, 'Best seller', 'water,bottle'],
+  ['mrc-340', 'Stainless Lunch Box', 'Carry', 29, null, 4.4, 97, null, 'lunch,box'],
+  ['mrc-341', 'Titanium Compact Umbrella', 'Carry', 52, null, 4.7, 264, null, 'umbrella'],
+  ['mrc-342', 'RFID Passport Cardholder', 'Carry', 26, 32, 4.6, 402, null, 'passport,wallet']
+];

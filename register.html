@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Mercer</title>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<div class="min-h-screen grid lg:grid-cols-2">
+
+  <!-- Brand panel (desktop) -->
+  <aside class="auth-aside relative hidden lg:flex flex-col justify-between overflow-hidden p-10 xl:p-14 text-white">
+    <img src="https://loremflickr.com/1000/1400/office,laptop?lock=22" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-55" onerror="this.remove()">
+    <div class="auth-aside-overlay absolute inset-0"></div>
+    <div class="relative flex flex-col gap-10">
+      <a href="home.html" class="inline-flex items-center gap-2.5 w-fit">
+        <span style="width:40px;height:40px;border-radius:6px;background:#ffffff;color:#00355f;display:inline-flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg></span>
+        <span class="font-headline text-headline-sm tracking-tight">Mercer</span>
+      </a>
+      <div class="relative flex flex-col gap-4 max-w-md">
+        <p class="font-label text-label-md uppercase tracking-widest text-white/75">Join Mercer</p>
+        <h2 class="font-headline text-display-lg-mobile xl:text-display-lg text-balance">Create an account in under a minute.</h2>
+        <p class="font-body text-body-lg text-white/80 text-pretty">Members enjoy express checkout, order tracking and seasonal offers reserved for them.</p>
+      </div>
+      <ul class="relative grid gap-3 max-w-md">
+        <li class="auth-feature">
+          <span class="w-10 h-10 rounded-full bg-white/15 inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">speed</span></span>
+          <div class="flex flex-col gap-0.5"><h3 class="font-title text-title-md">Express checkout</h3><p class="font-body text-body-md text-white/75">Your details are ready the moment you need them.</p></div>
+        </li>
+        <li class="auth-feature">
+          <span class="w-10 h-10 rounded-full bg-white/15 inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span></span>
+          <div class="flex flex-col gap-0.5"><h3 class="font-title text-title-md">Order tracking</h3><p class="font-body text-body-md text-white/75">Follow every parcel from warehouse to door.</p></div>
+        </li>
+        <li class="auth-feature">
+          <span class="w-10 h-10 rounded-full bg-white/15 inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">redeem</span></span>
+          <div class="flex flex-col gap-0.5"><h3 class="font-title text-title-md">Member-only offers</h3><p class="font-body text-body-md text-white/75">Early access to seasonal collections and deals.</p></div>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="flex flex-col min-h-screen px-4 sm:px-8 lg:px-12 py-6">
+    <header class="w-full max-w-md mx-auto flex items-center justify-between lg:justify-end">
+      <a href="home.html" class="inline-flex items-center gap-2.5 lg:hidden">
+        <span style="width:36px;height:36px;border-radius:6px;background:#00355f;color:#ffffff;display:inline-flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg></span>
+        <span class="font-headline text-headline-sm tracking-tight">Mercer</span>
+      </a>
+      <a href="home.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>Browse store
+      </a>
+    </header>
+
+    <div class="flex-1 flex items-center justify-center py-8 sm:py-10">
+      <div class="w-full max-w-md">
+        <div class="ui-panel rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 sm:p-8 flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <p class="font-label text-label-md text-light-primary uppercase tracking-wider">New account</p>
+            <h1 class="font-headline text-headline-lg text-light-on-surface text-balance">Create your account</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">It takes less than a minute, and you can start shopping right away.</p>
+          </div>
+
+          <div id="reg-alert" role="alert" class="hidden rounded-lg bg-light-error-container text-light-on-error-container px-4 py-3 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <span id="reg-alert-text" class="font-body text-body-md">Please fix the highlighted fields below.</span>
+          </div>
+
+          <form id="register-form" novalidate class="flex flex-col gap-7">
+            <section class="auth-section flex flex-col gap-4" aria-labelledby="sec-personal">
+              <h2 id="sec-personal" class="font-title text-title-md text-light-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">person</span>Personal details</h2>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface">Full name</span>
+                <span class="relative flex items-center">
+                  
+                  <span class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">badge</span>
+                  <input id="reg-name" type="text" placeholder="Alex Morgan" autocomplete="name" required class="auth-input w-full pl-11 pr-4 py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                </span>
+                </span>
+                <span id="reg-name-error" class="hidden font-body text-label-md text-light-error mt-0.5">Please enter your full name (at least 2 characters).</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface">Email address</span>
+                <span class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">mail</span>
+                  <input id="reg-email" type="email" placeholder="you@example.com" autocomplete="email" required class="auth-input w-full pl-11 pr-4 py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                </span>
+                <span id="reg-email-error" class="hidden font-body text-label-md text-light-error mt-0.5">Enter a valid email address.</span>
+              </label>
+                <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface">Phone number</span>
+                <span class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">call</span>
+                  <input id="reg-phone" type="tel" placeholder="(555) 123-4567" autocomplete="tel" required class="auth-input w-full pl-11 pr-4 py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                </span>
+                <span id="reg-phone-error" class="hidden font-body text-label-md text-light-error mt-0.5">Enter a valid phone number (7+ digits).</span>
+              </label>
+              </div>
+            </section>
+
+            <section class="auth-section flex flex-col gap-4" aria-labelledby="sec-security">
+              <h2 id="sec-security" class="font-title text-title-md text-light-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">shield</span>Security</h2>
+              <div class="flex flex-col gap-1.5">
+                <label for="reg-password" class="font-label text-label-md text-light-on-surface">Password</label>
+                <span class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">lock</span>
+                  <input id="reg-password" type="password" placeholder="Minimum 8 characters" autocomplete="new-password" required class="auth-input w-full pl-11 pr-12 py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                  <button type="button" onclick="toggleField('reg-password', 'reg-pass-icon')" aria-label="Toggle password visibility" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span id="reg-pass-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </span>
+                <span id="reg-password-hint" class="font-body text-label-md text-light-on-surface-variant">Use at least 8 characters with a mix of letters and numbers.</span><span id="reg-password-error" class="hidden font-body text-label-md text-light-error mt-0.5">Password must be at least 8 characters.</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="reg-confirm" class="font-label text-label-md text-light-on-surface">Confirm password</label>
+                <span class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">verified_user</span>
+                  <input id="reg-confirm" type="password" placeholder="Re-enter your password" autocomplete="new-password" required class="auth-input w-full pl-11 pr-12 py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                  <button type="button" onclick="toggleField('reg-confirm', 'reg-confirm-icon')" aria-label="Toggle confirm password visibility" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span id="reg-confirm-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </span>
+                <span id="reg-confirm-error" class="hidden font-body text-label-md text-light-error mt-0.5">Passwords do not match.</span>
+              </div>
+            </section>
+
+            <section class="auth-section flex flex-col gap-3" aria-labelledby="sec-terms">
+              <h2 id="sec-terms" class="font-title text-title-md text-light-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">description</span>Agreement</h2>
+              <label class="inline-flex items-start gap-2.5 cursor-pointer">
+                <input id="reg-terms" type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md text-light-on-surface-variant">I agree to Mercer’s <span class="text-light-primary font-label">Terms of Service</span> and <span class="text-light-primary font-label">Privacy Policy</span>.</span>
+              </label>
+              <span id="reg-terms-error" class="hidden font-body text-label-md text-light-error mt-0.5">You must accept the terms and conditions to continue.</span>
+            </section>
+
+            <button id="reg-submit" type="submit" class="ui-btn ui-btn-primary w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+              <span id="reg-btn-text">Create Account</span>
+              <span id="reg-spinner" class="hidden material-symbols-outlined text-title-md animate-spin" aria-hidden="true">progress_activity</span>
+            </button>
+          </form>
+
+          <p class="text-center font-body text-body-md text-light-on-surface-variant">
+            Already have an account?
+            <a href="login.html" class="font-label text-label-lg text-light-primary hover:underline ml-1">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="w-full max-w-md mx-auto text-center font-body text-label-md text-light-on-surface-variant">Mercer · Modern tech &amp; lifestyle essentials</footer>
+  </main>
+</div>
+
+<div id="toast" role="status" class="ui-toast hidden fixed bottom-6 right-6 z-50 rounded-md bg-light-inverse-surface text-light-inverse-on-surface px-4 py-3 flex items-center gap-2.5">
+  <span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">check_circle</span>
+  <span id="toast-text" class="font-body text-body-md"></span>
+</div>
+
+<script src="js/catalog-data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

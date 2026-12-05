@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation &amp; Receipt — Mercer</title>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col px-4 py-8 pb-24 sm:px-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Brand Bar -->
+    <header class="max-w-3xl w-full mx-auto flex items-center justify-between pb-6">
+      <a href="home.html" class="inline-flex items-center gap-2.5">
+        <span style="width:36px;height:36px;border-radius:6px;background:#00355f;color:#ffffff;display:inline-flex;align-items:center;justify-content:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg>
+        </span>
+        <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Mercer</span>
+      </a>
+      <span id="confirmed-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">verified</span>
+        <span data-design-text-token="label-md">Confirmed</span>
+      </span>
+    </header>
+
+    <!-- Main Receipt Invoice -->
+    <main class="max-w-3xl w-full mx-auto flex flex-col gap-6">
+      <!-- Success Banner -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 sm:p-8 text-center flex flex-col items-center gap-3">
+        <div class="ui-pop w-16 h-16 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-display-lg" aria-hidden="true">check_circle</span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Order Placed Successfully</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-balance" data-design-text-token="body-md">
+          Thank you for your purchase. Your receipt is saved below and in your order history.
+        </p>
+        <div data-print-hide class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="download-pdf-btn" type="button" data-component-id="button-with-icon-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-lg">Save as PDF</span>
+          </button>
+
+          <button id="print-receipt-btn" type="button" data-component-id="button-with-icon-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+            <span data-design-text-token="label-lg">Print Receipt</span>
+          </button>
+
+          <a href="home.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+            <span data-design-text-token="label-lg">Back to Home</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Professional Digital Invoice -->
+      <article aria-label="Digital Receipt Invoice" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+        <!-- Invoice Header -->
+        <div class="bg-light-surface-container-low border-b border-light-outline-variant px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">OFFICIAL RECEIPT</span>
+            <span id="rec-order-id" class="font-mono text-title-lg text-light-on-surface" data-design-text-token="mono-md">—</span>
+          </div>
+          <div class="flex flex-col sm:text-right gap-0.5">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">ORDER DATE</span>
+            <span id="rec-date" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">—</span>
+          </div>
+        </div>
+
+        <!-- Customer & Payment Metadata -->
+        <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6 border-b border-light-outline-variant">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">BILLED TO</span>
+            <span id="rec-cust-name" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">—</span>
+            <span id="rec-cust-email" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">—</span>
+            <span id="rec-cust-phone" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">—</span>
+            <span id="rec-cust-address" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">—</span>
+          </div>
+          <div class="flex flex-col sm:items-end gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">PAYMENT METHOD</span>
+            <span id="rec-payment" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">—</span>
+            <span class="font-body text-body-md text-success" data-design-text-token="body-md" id="rec-pay-status">Payment Authorized</span>
+          </div>
+        </div>
+
+        <!-- Purchased Products Table -->
+        <div class="p-6 border-b border-light-outline-variant">
+          <h2 class="font-label text-label-md text-light-on-surface-variant mb-4" data-design-text-token="label-md">PURCHASED ITEMS</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant">
+                  <th class="pb-3 font-label text-label-md text-light-on-surface-variant">Item</th>
+                  <th class="pb-3 font-label text-label-md text-light-on-surface-variant text-center">Qty</th>
+                  <th class="pb-3 font-label text-label-md text-light-on-surface-variant text-right">Unit Price</th>
+                  <th class="pb-3 font-label text-label-md text-light-on-surface-variant text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="rec-items-body" class="divide-y divide-light-outline-variant">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Complete Price Breakdown -->
+        <div class="p-6 bg-light-surface-container-low/50 flex justify-end">
+          <dl class="w-full sm:w-80 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</dt>
+              <dd id="rec-subtotal" class="font-body text-body-md text-light-on-surface tabular-nums">—</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Discounts</dt>
+              <dd id="rec-discount" class="font-body text-body-md text-success tabular-nums">—</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Shipping Fees</dt>
+              <dd id="rec-shipping" class="font-body text-body-md text-light-on-surface tabular-nums">—</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Taxes (8%)</dt>
+              <dd id="rec-tax" class="font-body text-body-md text-light-on-surface tabular-nums">—</dd>
+            </div>
+            <div class="border-t border-light-outline-variant pt-3 flex items-center justify-between">
+              <dt class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg" id="rec-total-label">Final Amount Paid</dt>
+              <dd id="rec-total" class="font-title text-title-lg text-light-primary tabular-nums">—</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <!-- Receipt Action Feedback Toast -->
+  <div id="receipt-toast" role="status" class="ui-toast hidden fixed bottom-6 right-6 z-50 rounded-md bg-light-inverse-surface text-light-inverse-on-surface px-4 py-3 shadow-lg flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">description</span>
+    <span id="receipt-toast-msg" class="font-body text-body-md" data-design-text-token="body-md"></span>
+  </div>
+
+    <script src="js/catalog-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/confirmation.js"></script>
+</body></html>

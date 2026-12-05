@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart — Mercer</title>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col pb-20 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navigation Bar (Consistent Shell) -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant ui-glass">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="home.html" class="inline-flex items-center gap-2.5 shrink-0">
+          <span style="width:36px;height:36px;border-radius:6px;background:#00355f;color:#ffffff;display:inline-flex;align-items:center;justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg>
+          </span>
+          <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Mercer</span>
+        </a>
+
+        <nav aria-label="Primary utility navigation" class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="home.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary px-3 py-2 rounded transition-colors" data-design-text-token="label-md">Storefront</a>
+          <a href="login.html" data-account-link aria-label="Account" class="inline-flex items-center gap-2 px-3 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span data-user-name class="hidden lg:inline font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Sign in</span>
+          </a>
+          <a href="cart.html" aria-label="Shopping cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_bag</span>
+            <span id="top-cart-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md tabular-nums">
+              <span id="top-cart-count" data-design-text-token="label-md">2</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6">
+      <ol class="ui-steps flex items-center gap-3 mb-6" aria-label="Checkout progress">
+      <li class="flex items-center gap-2 font-label text-label-md text-light-primary" aria-current="step"><span class="ui-step-dot is-current">1</span><span>Cart</span></li>
+      <li class="ui-step-line" aria-hidden="true"></li>
+      <li class="flex items-center gap-2 font-label text-label-md text-light-on-surface-variant"><span class="ui-step-dot">2</span><span>Checkout</span></li>
+      <li class="ui-step-line" aria-hidden="true"></li>
+      <li class="flex items-center gap-2 font-label text-label-md text-light-on-surface-variant"><span class="ui-step-dot">3</span><span>Confirmation</span></li>
+      </ol>
+      <!-- Page Title & Quick State Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Shopping Cart</h1>
+          <p id="cart-subtitle" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Review your selected items before checkout.</p>
+        </div>
+        <button id="clear-cart-btn" type="button" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-error hover:underline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span>
+          <span data-design-text-token="label-md">Clear Cart</span>
+        </button>
+      </div>
+
+      <!-- Populated Cart Layout -->
+      <div id="cart-populated" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Items List -->
+        <section aria-label="Cart items" class="lg:col-span-8 flex flex-col gap-4" id="cart-items-list">
+          <!-- Rendered dynamically -->
+        </section>
+
+        <!-- Order Summary Panel -->
+        <aside class="lg:col-span-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-5 lg:sticky lg:top-24">
+          <header class="border-b border-light-outline-variant pb-4">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Order Summary</h2>
+          </header>
+
+          <dl class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</dt>
+              <dd id="summary-subtotal" class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$0.00</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Product Discounts</dt>
+              <dd id="summary-discount" class="font-body text-body-md text-success tabular-nums" data-design-text-token="body-md">-$0.00</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Shipping</dt>
+              <dd id="summary-shipping" class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Free</dd>
+            </div>
+            <div class="border-t border-light-outline-variant pt-3 flex items-center justify-between">
+              <dt class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Total</dt>
+              <dd id="summary-total" class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$0.00</dd>
+            </div>
+          </dl>
+
+          <div class="rounded bg-light-surface-container-low px-3.5 py-2.5 flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">local_shipping</span>
+            <span id="shipping-note" class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Free express shipping unlocked on orders over $150.</span>
+          </div>
+
+          <div class="flex flex-col gap-1.5"><div class="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-label="Progress to free shipping" aria-valuemin="0" aria-valuemax="100"><div id="ship-bar" class="ui-bar h-full rounded-full bg-light-primary" style="width: 0%"></div></div></div>
+          <div class="flex flex-col gap-3 pt-1">
+            <a href="checkout.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Proceed to Checkout</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="home.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Continue Shopping</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Empty Cart State -->
+      <section id="cart-empty" class="hidden rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-10 sm:p-14 text-center flex flex-col items-center gap-4 max-w-xl mx-auto my-6">
+        <span class="w-16 h-16 rounded-full bg-light-surface-container-low text-light-on-surface-variant inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">shopping_bag</span>
+        </span>
+        <div class="flex flex-col gap-1.5">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your cart is empty</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+            Looks like you haven&#39;t added anything yet. Explore our featured audio, workspace, and everyday carry gear.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="home.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+            <span data-design-text-token="label-lg">Continue Shopping</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile bottom navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 ui-glass bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-2 grid grid-cols-4 gap-1">
+      <a href="home.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Home</span>
+      </a>
+      <a href="home.html#categories-section" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_view</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Categories</span>
+      </a>
+      <a href="cart.html" class="relative flex flex-col items-center gap-0.5 py-1 text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shopping_bag</span>
+        <span id="mobile-cart-count" class="absolute top-0 right-4 min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center tabular-nums">2</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Cart</span>
+      </a>
+      <a href="login.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Account</span>
+      </a>
+    </nav>
+  </div>
+
+    <script src="js/catalog-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/cart.js"></script>
+</body></html>
