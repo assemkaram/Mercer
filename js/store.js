@@ -363,6 +363,11 @@
       el.textContent = s ? s.name : 'Sign in';
     });
     var link = document.querySelector('[data-account-link]');
+    // Signed in: the account name should not navigate to login.html. Only Sign out acts.
+    if (link && s && !link.hasAttribute('data-account-locked')) {
+      link.setAttribute('data-account-locked', '');
+      link.addEventListener('click', function (e) { e.preventDefault(); });
+    }
     if (link && s && !document.querySelector('[data-sign-out]')) {
       var btn = document.createElement('button');
       btn.type = 'button';
